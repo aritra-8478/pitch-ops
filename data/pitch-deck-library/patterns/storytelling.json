@@ -1,0 +1,139 @@
+{
+  "total_decks": 100,
+  "storytelling_style_overall": {
+    "data-driven": 45,
+    "narrative": 42,
+    "technical": 8,
+    "storytelling": 4,
+    "hybrid": 1
+  },
+  "tone_overall": {
+    "conversational": 45,
+    "formal": 30,
+    "storytelling": 16,
+    "technical": 9
+  },
+  "storytelling_style_by_category": {
+    "saas": {
+      "data-driven": 63.6,
+      "narrative": 30.3,
+      "technical": 3.0,
+      "hybrid": 3.0
+    },
+    "fintech": {
+      "narrative": 64.3,
+      "data-driven": 28.6,
+      "technical": 7.1
+    },
+    "marketplace": {
+      "narrative": 61.5,
+      "data-driven": 38.5
+    },
+    "consumer": {
+      "narrative": 50.0,
+      "data-driven": 25.0,
+      "storytelling": 25.0
+    },
+    "healthcare": {
+      "data-driven": 60.0,
+      "narrative": 40.0
+    },
+    "devtools": {
+      "technical": 50.0,
+      "data-driven": 33.3,
+      "narrative": 16.7
+    },
+    "ai": {
+      "data-driven": 40.0,
+      "narrative": 40.0,
+      "technical": 20.0
+    },
+    "deeptech": {
+      "technical": 66.7,
+      "storytelling": 33.3
+    },
+    "media": {
+      "narrative": 66.7,
+      "data-driven": 33.3
+    }
+  },
+  "tone_by_stage": {
+    "pre-seed": {
+      "conversational": 50.0,
+      "formal": 50.0
+    },
+    "seed": {
+      "conversational": 64.4,
+      "storytelling": 22.2,
+      "technical": 6.7,
+      "formal": 6.7
+    },
+    "series-a": {
+      "formal": 35.5,
+      "conversational": 35.5,
+      "technical": 16.1,
+      "storytelling": 12.9
+    },
+    "series-b": {
+      "formal": 62.5,
+      "conversational": 18.8,
+      "storytelling": 12.5,
+      "technical": 6.2
+    },
+    "growth": {
+      "formal": 100.0
+    }
+  },
+  "storytelling_style_by_stage": {
+    "pre-seed": {
+      "narrative": 50.0,
+      "data-driven": 50.0
+    },
+    "seed": {
+      "narrative": 57.8,
+      "data-driven": 31.1,
+      "technical": 6.7,
+      "storytelling": 4.4
+    },
+    "series-a": {
+      "data-driven": 48.4,
+      "narrative": 35.5,
+      "technical": 12.9,
+      "storytelling": 3.2
+    },
+    "series-b": {
+      "data-driven": 62.5,
+      "narrative": 18.8,
+      "technical": 6.2,
+      "storytelling": 6.2,
+      "hybrid": 6.2
+    },
+    "growth": {
+      "data-driven": 100.0
+    }
+  },
+  "opening_patterns": {
+    "cover-then-problem": 34,
+    "cover-then-solution": 17,
+    "cover-then-cover": 13,
+    "cover-then-other": 11,
+    "cover-then-market": 7,
+    "cover-then-team": 5,
+    "cover-then-traction": 5,
+    "cover-then-company-history": 1,
+    "cover-then-vision": 1,
+    "cover-then-problem-context": 1,
+    "cover-then-contents": 1,
+    "cover-then-market-context": 1,
+    "cover-then-company-snapshot": 1,
+    "cover-then-company-overview": 1,
+    "cover-then-business-model": 1
+  },
+  "insights": {
+    "seed_narrative_pct": 57.8,
+    "series_b_data_driven_pct": 62.5,
+    "most_common_opening": "cover-then-problem",
+    "most_common_style": "data-driven",
+    "most_common_tone": "conversational"
+  }
+}

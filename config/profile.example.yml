@@ -1,0 +1,95 @@
+# config/profile.yml — Founder Profile
+# Used by pitch-ops modes to personalize outreach and evaluate investor fit.
+#
+# SETUP: Copy this file and fill in your details.
+#   cp config/profile.example.yml config/profile.yml
+
+founder:
+  name: ""                          # Your full name
+  title: ""                         # e.g., "Founder & CEO"
+  email: ""                         # your@email.com
+  linkedin: ""                      # linkedin.com/in/your-profile
+  twitter: ""                       # @handle
+  location: ""                      # e.g., "San Francisco, CA" or "Berlin, Germany"
+  languages: [English]              # communication languages
+  timezone: ""                      # e.g., "America/New_York", "Europe/Berlin"
+
+startup:
+  name: ""                          # Your startup name
+  tagline: ""                       # One-line description
+  stage: ""                         # pre-seed, seed, series-a
+  accelerator: ""                   # e.g., "Y Combinator", "Techstars" (leave empty if none)
+  accelerator_cohort: ""            # e.g., "W24", "2026"
+  location: ""                      # Where the company is incorporated/based
+  founded: ""                       # e.g., "2025"
+  legal_entity: ""                  # e.g., "MyStartup Inc." (Delaware C-Corp)
+  website: ""                       # your-startup.com
+
+fundraise:
+  target_raise_min: 0               # Minimum raise target in your currency
+  target_raise_max: 0               # Maximum raise target
+  currency: USD                     # USD, EUR, GBP
+  instrument: [SAFE]                # SAFE, convertible_note, equity, priced_round
+  current_committed: 0              # Amount already committed
+  lead_investor: null               # Lead investor name if secured
+  close_target_date: ""             # e.g., "2026-12-31"
+
+preferences:
+  minimum_outreach_grade: B         # Only reach out to A/B grade investors (skip C/D/F)
+  geography_priority:               # Preferred investor geographies (ordered)
+    - US
+    - Europe
+    - Global
+  avoid_investors: []               # Firm names to skip scoring entirely
+  min_check_size: 50000             # Skip investors below this check size
+  max_check_size: 10000000          # Flag investors above this (stage mismatch)
+  prefer_strategic: false           # Weight strategic VCs / CVCs higher
+  prefer_impact: false              # Weight impact/ESG funds higher
+
+outreach:
+  sender_name: ""                   # Your name as it appears in emails
+  sender_email: ""                  # Reply-to email
+  reply_to: ""                      # Same as sender_email usually
+  email_signature: |
+    [Your Name]
+    [Title], [Company]
+    [Credential / Accelerator]
+  default_subject_template: "[Company] — {investor_name} / {stage} fit"
+  calendly_link: ""                 # Your scheduling link
+  deck_link: ""                     # Google Drive / Docsend pitch deck
+  auto_send_emails: false           # SAFETY: never auto-send — always human review
+  writing_style: professional       # casual | professional | technical | storyteller
+  max_emails_per_session: 15        # Max drafts per Claude Code session (use --no-limit to override)
+
+scoring:
+  # Fit score weights (must sum to 100)
+  weights:
+    thesis_alignment: 30            # Does investor thesis match your sector?
+    stage_fit: 20                   # Do they fund at your stage?
+    geography_fit: 15               # Do they fund in your region?
+    check_size_fit: 15              # Is their check size appropriate?
+    portfolio_signal: 10            # Related portfolio companies?
+    impact_alignment: 5             # Impact/ESG mandate alignment?
+    network_value: 5                # Strategic value beyond capital?
+  grade_thresholds:
+    A: 85
+    B: 70
+    C: 55
+    D: 40
+    F: 0
+
+pipeline:
+  stages:
+    - identified
+    - researched
+    - scored
+    - outreach_drafted
+    - outreach_sent
+    - replied
+    - meeting_scheduled
+    - meeting_done
+    - dd_requested
+    - term_sheet
+    - closed_won
+    - closed_lost
+    - on_hold

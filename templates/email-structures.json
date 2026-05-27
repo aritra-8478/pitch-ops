@@ -1,0 +1,123 @@
+{
+  "structures": {
+    "A": {
+      "name": "Portfolio Hook",
+      "order": ["portfolio_hook", "traction", "ask", "cta"],
+      "description": "Open with a specific portfolio company that relates to the startup's space, bridge to traction, then ask.",
+      "opener_pattern": "Reference a named portfolio company and why it signals they understand this space.",
+      "tone_default": "analytical",
+      "example_openers": [
+        "Your investment in [portfolio co] told me you understand [problem space].",
+        "Watching [portfolio co] scale from [stage] showed you're not afraid of [hard thing]."
+      ],
+      "cta_variants": [
+        "Would 15 minutes make sense this week?",
+        "Open to a quick call to share what we're seeing in the field?"
+      ]
+    },
+    "B": {
+      "name": "Thesis Quote",
+      "order": ["thesis_quote", "problem_framing", "solution", "cta"],
+      "description": "Open with a direct or paraphrased quote from the investor's own thesis, then frame the problem and solution through their lens.",
+      "opener_pattern": "Use their exact words or a paraphrase from their website/writing.",
+      "tone_default": "intellectual",
+      "example_openers": [
+        "You've written that [thesis belief] — that's exactly the gap we're building into.",
+        "Your thesis on [theme] resonates: [problem] is still mostly unsolved."
+      ],
+      "cta_variants": [
+        "I'd love 15 minutes to show you what we've built.",
+        "Would you be open to a short call?"
+      ]
+    },
+    "C": {
+      "name": "Mutual Connection",
+      "order": ["mutual_connection", "credibility", "traction", "cta"],
+      "description": "Lead with a shared connection or context (accelerator, conference, shared portfolio company), establish credibility, then traction.",
+      "opener_pattern": "Name the connection explicitly — no vague 'I came across your work'.",
+      "tone_default": "warm",
+      "example_openers": [
+        "We're both in the [accelerator/community] network — [name] suggested I reach out.",
+        "I saw your talk at [event] on [topic] and it clicked with something we're building."
+      ],
+      "cta_variants": [
+        "Happy to share more — 15 minutes?",
+        "Would a short intro call be useful?"
+      ]
+    },
+    "D": {
+      "name": "Industry Insight",
+      "order": ["industry_insight", "our_approach", "metrics", "cta"],
+      "description": "Open with a non-obvious market observation or data point, present your approach as a response to it, then metrics.",
+      "opener_pattern": "Lead with a specific stat or trend — not obvious, not overused.",
+      "tone_default": "authoritative",
+      "example_openers": [
+        "Indoor air quality accounts for [stat] — most solutions address the symptom, not the source.",
+        "[Market observation] has created an opening that wasn't there 18 months ago."
+      ],
+      "cta_variants": [
+        "Worth 15 minutes to dig into the data?",
+        "Could be interesting to compare notes — open to a call?"
+      ]
+    },
+    "E": {
+      "name": "Direct Ask",
+      "order": ["direct_ask", "why_us", "proof_points", "cta"],
+      "description": "Skip the preamble. Lead with a direct, confident ask, then immediately justify it with why this team and these proof points.",
+      "opener_pattern": "First sentence is the ask itself, framed around their thesis.",
+      "tone_default": "direct",
+      "example_openers": [
+        "I'd like 15 minutes of your time — here's why this fits your thesis.",
+        "We're raising a [round] and [firm] keeps coming up as the right first call."
+      ],
+      "cta_variants": [
+        "15 minutes this week?",
+        "Are you the right person to speak with, or should I reach someone else on the team?"
+      ]
+    }
+  },
+
+  "rotation_rules": {
+    "never_repeat_consecutive": true,
+    "batch_sequence": ["A", "B", "C", "D", "E"],
+    "note": "In batch mode, rotate A→B→C→D→E→A. Skip any structure that doesn't suit the investor profile (e.g. C requires a mutual connection)."
+  },
+
+  "variation_rules": {
+    "first_word": {
+      "rule": "Never start two emails in a batch with the same first word.",
+      "banned_openers": ["Hi", "I", "We", "Your"],
+      "note": "Vary the opener: use the investor name, a portfolio company name, a stat, or a thesis reference."
+    },
+    "cta": {
+      "rule": "Never use the same CTA phrasing twice in a batch.",
+      "pool": [
+        "Would 15 minutes make sense this week?",
+        "Open to a quick call to share what we're seeing?",
+        "I'd love 15 minutes to show you what we've built.",
+        "Worth 15 minutes to dig into the data?",
+        "15 minutes this week?",
+        "Happy to share more — 15 minutes?",
+        "Could be interesting to compare notes — open to a call?",
+        "Would a short intro call be useful?"
+      ]
+    },
+    "sentence_length": {
+      "rule": "Mix short sentences (5-8 words) with medium (12-18 words). Avoid three consecutive sentences of the same length.",
+      "pattern": "short → medium → medium → short → medium"
+    },
+    "tone": {
+      "rule": "Match tone to investor archetype.",
+      "mapping": {
+        "institutional_vc": "formal — precise language, data-forward, no contractions",
+        "early_stage_vc": "analytical — thesis-first, concise, one casual phrase allowed",
+        "angel": "conversational — first-name basis, direct, warmer close",
+        "impact_fund": "values-aligned — lead with mission, ground in impact metrics",
+        "corporate_vc": "professional — ROI framing, partnership angle, strategic fit"
+      },
+      "default": "analytical"
+    }
+  },
+
+  "metadata_format": "<!-- Structure: {A|B|C|D|E} | Personalization: {1-10}/10 | Tone: {tone} -->"
+}

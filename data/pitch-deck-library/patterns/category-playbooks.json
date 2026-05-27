@@ -1,0 +1,524 @@
+{
+  "generated_from": "100 analyzed decks",
+  "categories": {
+    "saas": {
+      "n": 33,
+      "dominant_stage": "seed",
+      "avg_slide_count": 16.9,
+      "recommended_slide_order": [
+        "cover",
+        "problem",
+        "problem",
+        "solution",
+        "solution",
+        "solution",
+        "market",
+        "traction",
+        "traction",
+        "solution",
+        "solution",
+        "solution",
+        "other",
+        "other",
+        "other",
+        "other",
+        "traction",
+        "traction",
+        "other",
+        "other"
+      ],
+      "must_include_slides": [
+        "cover",
+        "market",
+        "other",
+        "problem",
+        "solution",
+        "team",
+        "traction"
+      ],
+      "optional_slides": [
+        "ask",
+        "business-model",
+        "competition",
+        "financials"
+      ],
+      "best_storytelling_approach": "data-driven",
+      "typical_fundraising_by_stage": {
+        "seed": {
+          "avg": "$3M",
+          "range": "$3M\u2013$3M",
+          "n": 1
+        },
+        "series-a": {
+          "avg": "$10M",
+          "range": "$10M\u2013$10M",
+          "n": 1
+        },
+        "series-b": {
+          "avg": "$22M",
+          "range": "$15M\u2013$30M",
+          "n": 2
+        }
+      },
+      "common_pitfalls": [
+        "traction_proof",
+        "financial_model",
+        "market_size"
+      ],
+      "category_specific_insights": "Lead with ARR/MRR traction early; unit economics (CAC/LTV) are expected by Series A. Buyers are sophisticated \u2014 avoid vague TAM slides."
+    },
+    "fintech": {
+      "n": 14,
+      "dominant_stage": "seed",
+      "avg_slide_count": 20.4,
+      "recommended_slide_order": [
+        "cover",
+        "problem",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "other",
+        "solution",
+        "other",
+        "other",
+        "market",
+        "market",
+        "market",
+        "other",
+        "other"
+      ],
+      "must_include_slides": [
+        "cover",
+        "other",
+        "problem",
+        "solution",
+        "team",
+        "traction"
+      ],
+      "optional_slides": [
+        "ask",
+        "business-model",
+        "competition",
+        "market"
+      ],
+      "best_storytelling_approach": "narrative",
+      "typical_fundraising_by_stage": {
+        "seed": {
+          "avg": "$2M",
+          "range": "$2M\u2013$2M",
+          "n": 2
+        },
+        "series-a": {
+          "avg": "$6M",
+          "range": "$6M\u2013$6M",
+          "n": 1
+        }
+      },
+      "common_pitfalls": [
+        "traction_proof",
+        "ocr_quality",
+        "financial_model"
+      ],
+      "category_specific_insights": "Regulatory positioning is critical. Highlight compliance, partnerships with banks/processors, and security posture alongside growth metrics."
+    },
+    "marketplace": {
+      "n": 13,
+      "dominant_stage": "seed",
+      "avg_slide_count": 26.5,
+      "recommended_slide_order": [
+        "cover",
+        "problem",
+        "solution",
+        "market",
+        "market",
+        "solution",
+        "traction",
+        "traction",
+        "traction",
+        "competition",
+        "other",
+        "other",
+        "other",
+        "team",
+        "other",
+        "other",
+        "other",
+        "other",
+        "appendix",
+        "other"
+      ],
+      "must_include_slides": [
+        "ask",
+        "business-model",
+        "cover",
+        "market",
+        "other",
+        "solution",
+        "team",
+        "traction"
+      ],
+      "optional_slides": [
+        "competition",
+        "financials",
+        "problem"
+      ],
+      "best_storytelling_approach": "narrative",
+      "typical_fundraising_by_stage": {
+        "pre-seed": {
+          "avg": "$250K",
+          "range": "$250\u2013$500K",
+          "n": 2
+        },
+        "seed": {
+          "avg": "$9M",
+          "range": "$500\u2013$25M",
+          "n": 3
+        },
+        "series-a": {
+          "avg": "$9M",
+          "range": "$9M\u2013$9M",
+          "n": 1
+        }
+      },
+      "common_pitfalls": [
+        "traction_proof",
+        "ocr_quality",
+        "financial_model"
+      ],
+      "category_specific_insights": "Prove both supply and demand sides independently. GMV and take-rate are the key metrics; show liquidity in at least one geography first."
+    },
+    "consumer": {
+      "n": 12,
+      "dominant_stage": "seed",
+      "avg_slide_count": 21.1,
+      "recommended_slide_order": [
+        "cover",
+        "solution",
+        "problem",
+        "solution",
+        "solution",
+        "traction",
+        "market",
+        "market",
+        "solution",
+        "solution",
+        "competition",
+        "financials",
+        "solution",
+        "other",
+        "solution",
+        "other",
+        "other",
+        "other",
+        "other",
+        "other"
+      ],
+      "must_include_slides": [
+        "ask",
+        "cover",
+        "market",
+        "other",
+        "solution",
+        "team",
+        "traction"
+      ],
+      "optional_slides": [
+        "business-model",
+        "competition",
+        "financials",
+        "problem"
+      ],
+      "best_storytelling_approach": "narrative",
+      "typical_fundraising_by_stage": {},
+      "common_pitfalls": [
+        "traction_proof",
+        "financial_model",
+        "scalability"
+      ],
+      "category_specific_insights": "Retention (D30/D90) matters more than downloads. A hook moment within first session should be shown. Brand narrative carries weight."
+    },
+    "healthcare": {
+      "n": 10,
+      "dominant_stage": "seed",
+      "avg_slide_count": 21,
+      "recommended_slide_order": [
+        "cover",
+        "problem",
+        "problem",
+        "solution",
+        "solution",
+        "problem",
+        "solution",
+        "other",
+        "solution",
+        "solution",
+        "solution",
+        "other",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "traction",
+        "other",
+        "traction",
+        "other"
+      ],
+      "must_include_slides": [
+        "cover",
+        "other",
+        "problem",
+        "solution",
+        "team",
+        "traction"
+      ],
+      "optional_slides": [
+        "ask",
+        "business-model",
+        "competition",
+        "market"
+      ],
+      "best_storytelling_approach": "data-driven",
+      "typical_fundraising_by_stage": {
+        "series-a": {
+          "avg": "$47M",
+          "range": "$6M\u2013$88M",
+          "n": 2
+        }
+      },
+      "common_pitfalls": [
+        "traction_proof",
+        "financial_model",
+        "market_size"
+      ],
+      "category_specific_insights": "Clinical validation or pilot data is table-stakes. Reimbursement pathway and regulatory status must be addressed early."
+    },
+    "devtools": {
+      "n": 6,
+      "dominant_stage": "seed",
+      "avg_slide_count": 46.2,
+      "recommended_slide_order": [
+        "cover",
+        "problem",
+        "problem",
+        "problem",
+        "problem",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "business-model",
+        "other",
+        "other",
+        "solution",
+        "other",
+        "solution",
+        "solution",
+        "other",
+        "other",
+        "other",
+        "other"
+      ],
+      "must_include_slides": [
+        "competition",
+        "cover",
+        "market",
+        "other",
+        "problem",
+        "solution",
+        "team"
+      ],
+      "optional_slides": [
+        "business-model",
+        "traction"
+      ],
+      "best_storytelling_approach": "technical",
+      "typical_fundraising_by_stage": {
+        "seed": {
+          "avg": "$2M",
+          "range": "$2M\u2013$2M",
+          "n": 1
+        },
+        "series-b": {
+          "avg": "$16M",
+          "range": "$16M\u2013$16M",
+          "n": 1
+        }
+      },
+      "common_pitfalls": [
+        "traction_proof",
+        "go_to_market",
+        "market_size"
+      ],
+      "category_specific_insights": "Developer adoption curve and integration depth matter. GitHub stars, API call volume, or enterprise seat count are credible traction signals."
+    },
+    "ai": {
+      "n": 5,
+      "dominant_stage": "series-a",
+      "avg_slide_count": 20.6,
+      "recommended_slide_order": [
+        "cover",
+        "cover",
+        "traction",
+        "solution",
+        "solution",
+        "solution",
+        "market",
+        "solution",
+        "traction",
+        "traction",
+        "traction",
+        "competition",
+        "other",
+        "other",
+        "other",
+        "solution",
+        "team",
+        "ask",
+        "market",
+        "other"
+      ],
+      "must_include_slides": [
+        "ask",
+        "competition",
+        "cover",
+        "market",
+        "other",
+        "problem",
+        "solution",
+        "team",
+        "traction"
+      ],
+      "optional_slides": [
+        "business-model",
+        "financials"
+      ],
+      "best_storytelling_approach": "data-driven",
+      "typical_fundraising_by_stage": {
+        "seed": {
+          "avg": "$4M",
+          "range": "$4M\u2013$4M",
+          "n": 1
+        },
+        "series-a": {
+          "avg": "$5M",
+          "range": "$5M\u2013$5M",
+          "n": 1
+        }
+      },
+      "common_pitfalls": [
+        "traction_proof",
+        "storytelling",
+        "market_size"
+      ],
+      "category_specific_insights": "Avoid AI-hype positioning without differentiation. Show proprietary data moat, fine-tuning approach, or workflow integration depth."
+    },
+    "deeptech": {
+      "n": 3,
+      "dominant_stage": "series-a",
+      "avg_slide_count": 14,
+      "recommended_slide_order": [
+        "cover",
+        "solution",
+        "other",
+        "market",
+        "market",
+        "market",
+        "solution",
+        "traction",
+        "solution",
+        "other",
+        "market",
+        "market",
+        "problem",
+        "problem",
+        "problem",
+        "problem",
+        "other",
+        "other",
+        "other",
+        "other"
+      ],
+      "must_include_slides": [
+        "cover",
+        "market",
+        "other",
+        "problem",
+        "solution",
+        "traction"
+      ],
+      "optional_slides": [
+        "ask",
+        "team"
+      ],
+      "best_storytelling_approach": "technical",
+      "typical_fundraising_by_stage": {
+        "series-b": {
+          "avg": "$20M",
+          "range": "$20M\u2013$20M",
+          "n": 1
+        }
+      },
+      "common_pitfalls": [
+        "traction_proof",
+        "storytelling",
+        "financial_model"
+      ],
+      "category_specific_insights": "IP strategy and publication record give credibility. Commercial pathway (who pays, when) must be explicit \u2014 not just TRL level."
+    },
+    "media": {
+      "n": 3,
+      "dominant_stage": "seed",
+      "avg_slide_count": 23.3,
+      "recommended_slide_order": [
+        "cover",
+        "traction",
+        "traction",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "solution",
+        "other",
+        "business-model",
+        "business-model",
+        "business-model",
+        "business-model",
+        "business-model",
+        "business-model",
+        "competition",
+        "market",
+        "team"
+      ],
+      "must_include_slides": [
+        "business-model",
+        "competition",
+        "cover",
+        "market",
+        "other",
+        "solution",
+        "team",
+        "traction"
+      ],
+      "optional_slides": [
+        "ask",
+        "financials"
+      ],
+      "best_storytelling_approach": "narrative",
+      "typical_fundraising_by_stage": {},
+      "common_pitfalls": [
+        "traction_proof",
+        "competitive_moat",
+        "scalability"
+      ],
+      "category_specific_insights": "Audience size and engagement (not just reach) are primary. Revenue diversification (ads, subscriptions, licensing) reduces risk signal."
+    }
+  }
+}

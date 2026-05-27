@@ -1,0 +1,237 @@
+{
+  "total_decks": 100,
+  "total_strength_statements": 300,
+  "total_weakness_statements": 300,
+  "top_strength_themes": [
+    {
+      "theme": "traction_proof",
+      "mention_count": 76
+    },
+    {
+      "theme": "financial_model",
+      "mention_count": 18
+    },
+    {
+      "theme": "competitive_moat",
+      "mention_count": 13
+    },
+    {
+      "theme": "storytelling",
+      "mention_count": 12
+    },
+    {
+      "theme": "scalability",
+      "mention_count": 12
+    },
+    {
+      "theme": "go_to_market",
+      "mention_count": 11
+    },
+    {
+      "theme": "clear_value_prop",
+      "mention_count": 9
+    },
+    {
+      "theme": "social_proof",
+      "mention_count": 9
+    },
+    {
+      "theme": "market_size",
+      "mention_count": 5
+    },
+    {
+      "theme": "design_quality",
+      "mention_count": 5
+    }
+  ],
+  "top_weakness_themes": [
+    {
+      "theme": "traction_proof",
+      "mention_count": 72
+    },
+    {
+      "theme": "financial_model",
+      "mention_count": 35
+    },
+    {
+      "theme": "ocr_quality",
+      "mention_count": 23
+    },
+    {
+      "theme": "market_size",
+      "mention_count": 21
+    },
+    {
+      "theme": "scalability",
+      "mention_count": 19
+    },
+    {
+      "theme": "storytelling",
+      "mention_count": 14
+    },
+    {
+      "theme": "go_to_market",
+      "mention_count": 12
+    },
+    {
+      "theme": "competition_slide",
+      "mention_count": 12
+    },
+    {
+      "theme": "design_quality",
+      "mention_count": 10
+    },
+    {
+      "theme": "competitive_moat",
+      "mention_count": 7
+    }
+  ],
+  "by_category": {
+    "saas": {
+      "n": 33,
+      "top_strengths": [
+        "traction_proof",
+        "financial_model",
+        "storytelling",
+        "clear_value_prop",
+        "go_to_market"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "financial_model",
+        "market_size",
+        "go_to_market",
+        "design_quality"
+      ]
+    },
+    "fintech": {
+      "n": 14,
+      "top_strengths": [
+        "traction_proof",
+        "competitive_moat",
+        "financial_model",
+        "go_to_market",
+        "market_size"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "ocr_quality",
+        "financial_model",
+        "market_size",
+        "storytelling"
+      ]
+    },
+    "marketplace": {
+      "n": 13,
+      "top_strengths": [
+        "traction_proof",
+        "clear_value_prop",
+        "financial_model",
+        "strong_team",
+        "market_size"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "ocr_quality",
+        "financial_model",
+        "scalability",
+        "design_quality"
+      ]
+    },
+    "consumer": {
+      "n": 12,
+      "top_strengths": [
+        "traction_proof",
+        "financial_model",
+        "competitive_moat",
+        "go_to_market",
+        "scalability"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "financial_model",
+        "scalability",
+        "ocr_quality",
+        "competition_slide"
+      ]
+    },
+    "healthcare": {
+      "n": 10,
+      "top_strengths": [
+        "traction_proof",
+        "design_quality",
+        "financial_model",
+        "go_to_market",
+        "storytelling"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "financial_model",
+        "market_size",
+        "ocr_quality",
+        "weak_team"
+      ]
+    },
+    "devtools": {
+      "n": 6,
+      "top_strengths": [
+        "traction_proof",
+        "social_proof",
+        "financial_model",
+        "scalability",
+        "clear_value_prop"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "go_to_market",
+        "market_size",
+        "storytelling",
+        "financial_model"
+      ]
+    },
+    "ai": {
+      "n": 5,
+      "top_strengths": [
+        "traction_proof",
+        "social_proof",
+        "storytelling",
+        "competitive_moat",
+        "scalability"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "storytelling",
+        "market_size",
+        "social_proof",
+        "go_to_market"
+      ]
+    },
+    "deeptech": {
+      "n": 3,
+      "top_strengths": [
+        "traction_proof",
+        "social_proof",
+        "scalability"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "storytelling",
+        "financial_model",
+        "clear_value_prop",
+        "market_size"
+      ]
+    },
+    "media": {
+      "n": 3,
+      "top_strengths": [
+        "traction_proof"
+      ],
+      "top_weaknesses": [
+        "traction_proof",
+        "competitive_moat",
+        "scalability",
+        "competition_slide"
+      ]
+    }
+  }
+}

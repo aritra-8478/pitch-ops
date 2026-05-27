@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrānaPure — Investor Pipeline Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #1e293b;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #22c55e, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header .timestamp { font-size: 0.8rem; color: #64748b; }
+
+    /* Summary grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .summary-card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      border: 1px solid #334155;
+      transition: transform 0.15s;
+    }
+    .summary-card:hover { transform: translateY(-2px); }
+    .summary-card .number { font-size: 2rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .summary-card .label { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card-total .number    { color: #e2e8f0; }
+    .card-a .number        { color: #22c55e; }
+    .card-b .number        { color: #3b82f6; }
+    .card-c .number        { color: #eab308; }
+    .card-d .number        { color: #ef4444; }
+    .card-email .number    { color: #a78bfa; }
+    .card-pdf .number      { color: #f472b6; }
+    .card-thesis .number   { color: #2dd4bf; }
+    .card-conflict .number { color: #ef4444; }
+    .card-low-quality .number { color: #f97316; }
+    .card-r-draft .number    { color: #eab308; }
+    .card-r-reviewed .number { color: #3b82f6; }
+    .card-r-approved .number { color: #22c55e; }
+    .card-r-sent .number     { color: #a78bfa; }
+
+    /* Action summary banners */
+    .action-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .action-banner {
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      border: 1px solid;
+    }
+    .action-banner .icon { font-size: 1.25rem; flex-shrink: 0; }
+    .action-banner .text strong { display: block; font-weight: 600; margin-bottom: 0.15rem; }
+    .action-banner .text span { color: #94a3b8; font-size: 0.78rem; }
+    .banner-green  { background: #052e16cc; border-color: #166534; }
+    .banner-orange { background: #431407cc; border-color: #9a3412; }
+    .banner-red    { background: #450a0acc; border-color: #991b1b; }
+
+    /* Filter bar */
+    .filter-bar {
+      background: #1e293b;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .filter-group { display: flex; align-items: center; gap: 0.5rem; }
+    .filter-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    .filter-btn {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { background: #334155; color: #e2e8f0; }
+    .filter-btn.active { background: #3b82f6; border-color: #3b82f6; color: #fff; font-weight: 600; }
+    .filter-btn.active-a { background: #22c55e; border-color: #22c55e; color: #fff; }
+    .filter-btn.active-b { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .filter-btn.active-c { background: #eab308; border-color: #eab308; color: #000; }
+    .search-input {
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      min-width: 160px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #3b82f6; }
+    .filter-count { font-size: 0.75rem; color: #64748b; margin-left: auto; }
+
+    /* Table */
+    .table-container {
+      background: #1e293b;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      overflow: hidden;
+    }
+    .table-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .table-header h2 { font-size: 1.1rem; font-weight: 600; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    thead th {
+      padding: 0.75rem 1rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      text-align: left;
+      border-bottom: 1px solid #334155;
+      position: sticky;
+      top: 0;
+      background: #1e293b;
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid #1e293b; transition: background 0.1s; }
+    .investor-row { cursor: pointer; }
+    .investor-row:hover { background: #334155; }
+    td { padding: 0.75rem 1rem; font-size: 0.85rem; }
+
+    .rank-cell { font-weight: 700; color: #64748b; width: 40px; text-align: center; }
+    .firm-name { font-weight: 600; }
+    .score-cell { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .grade-cell { text-align: center; }
+    .grade-badge {
+      display: inline-block;
+      width: 26px; height: 26px; line-height: 26px;
+      border-radius: 50%;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.7rem;
+      color: #fff;
+    }
+    .grade-badge-filtered {
+      cursor: help;
+      position: relative;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.15);
+    }
+    .grade-badge-filtered::after {
+      content: '?';
+      position: absolute;
+      bottom: -2px; right: -2px;
+      width: 10px; height: 10px; line-height: 10px;
+      border-radius: 50%;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 0.45rem;
+      font-weight: 900;
+      text-align: center;
+    }
+    .thesis-cell { color: #94a3b8; font-variant-numeric: tabular-nums; }
+    .status-yes { color: #22c55e; text-align: center; font-weight: 700; font-size: 1.1rem; }
+    .status-no  { color: #334155; text-align: center; font-size: 1rem; }
+
+    /* Status tags */
+    .status-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+    .status-not-contacted    { background: #374151; color: #9ca3af; }
+    .status-identified       { background: #292524; color: #a8a29e; }
+    .status-researched       { background: #1e3a5f; color: #7dd3fc; }
+    .status-outreach-drafted { background: #3b0764; color: #c084fc; }
+    .status-outreach-sent    { background: #4c1d95; color: #a78bfa; }
+    .status-replied          { background: #064e3b; color: #6ee7b7; }
+    .status-meeting-scheduled { background: #065f46; color: #34d399; }
+
+    /* Data quality */
+    .dq-cell { text-align: center; font-size: 1rem; }
+    .dq-dot { cursor: default; }
+
+    /* Conflict */
+    .conflict-row { border-left: 3px solid #ef4444; }
+    .conflict-icon { display: inline-block; margin-left: 6px; color: #ef4444; font-size: 0.85rem; cursor: help; vertical-align: middle; }
+
+    /* Same-fund grouping */
+    .firm-conflict-row { border-left: 3px solid #f59e0b; }
+    .firm-conflict-badge {
+      display: inline-block; margin-left: 6px;
+      font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: #f59e0b; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3);
+      border-radius: 3px; padding: 0.05rem 0.3rem; cursor: help; vertical-align: middle;
+    }
+    .firm-group-badge {
+      display: inline-block; margin-left: 6px;
+      font-size: 0.6rem; font-weight: 600;
+      color: #64748b; background: #1e293b; border: 1px solid #334155;
+      border-radius: 3px; padding: 0.05rem 0.3rem; cursor: help; vertical-align: middle;
+    }
+    .card-firm-conflict .number { color: #f59e0b; }
+    .card-firm-conflict { border-top: 2px solid #f59e0b; }
+    .card-ok .number { color: #22c55e; }
+    .banner-purple { background: #2e1065cc; border-color: #6d28d9; }
+    .banner-purple .icon { font-size: 1.1rem; }
+
+    /* Review status — email cell */
+    .email-cell { font-size: 0.75rem; font-weight: 500; text-align: center; }
+    .review-draft    { color: #fbbf24; background: rgba(251,191,36,0.12); }
+    .review-reviewed { color: #1d4ed8; background: #1e3a5f22; }
+    .review-approved { color: #166534; background: #dcfce733; }
+    .review-sent     { color: #6b21a8; background: #3b076422; }
+
+    /* Action buttons */
+    .actions-cell { white-space: nowrap; }
+    .action-btn {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid;
+      margin-right: 3px;
+      margin-bottom: 2px;
+      transition: opacity 0.1s;
+      vertical-align: middle;
+    }
+    .action-btn:hover { opacity: 0.75; }
+    .btn-pdf    { background: #1e3a5f; border-color: #2563eb; color: #93c5fd; }
+    .btn-email  { background: #3b0764; border-color: #7c3aed; color: #c4b5fd; }
+    .btn-thesis { background: #052e16; border-color: #16a34a; color: #86efac; }
+    .btn-copy   { background: #1c1917; border-color: #57534e; color: #a8a29e; font-family: inherit; }
+
+    /* Conversion funnel */
+    .funnel-section {
+      background: #1e293b;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .funnel-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 1rem; }
+    .funnel-stages {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+    .funnel-stage {
+      flex: 1;
+      min-width: 90px;
+      text-align: center;
+    }
+    .funnel-num { font-size: 1.6rem; font-weight: 800; }
+    .funnel-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; margin-top: 0.2rem; }
+    .funnel-pct { font-size: 0.7rem; color: #475569; margin-top: 0.1rem; }
+    .funnel-arrow {
+      flex-shrink: 0;
+      color: #334155;
+      font-size: 1.25rem;
+      padding: 0 0.5rem;
+      padding-bottom: 1.4rem; /* align with numbers */
+    }
+    .funnel-drafted   .funnel-num { color: #a78bfa; }
+    .funnel-sent      .funnel-num { color: #60a5fa; }
+    .funnel-replied   .funnel-num { color: #34d399; }
+    .funnel-meetings  .funnel-num { color: #fbbf24; }
+    .funnel-termsheet .funnel-num { color: #f87171; }
+
+    /* Progress bar */
+    .progress-bar {
+      display: flex;
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      background: #1e293b;
+    }
+    .progress-bar .seg-a { background: #22c55e; }
+    .progress-bar .seg-b { background: #3b82f6; }
+    .progress-bar .seg-c { background: #eab308; }
+    .progress-bar .seg-d { background: #ef4444; }
+
+    .footer { margin-top: 2rem; text-align: center; font-size: 0.7rem; color: #475569; }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      body { padding: 1rem; }
+      .header h1 { font-size: 1.3rem; }
+      .summary-grid { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+      .summary-card { padding: 0.75rem; }
+      .summary-card .number { font-size: 1.5rem; }
+      .action-summary { grid-template-columns: 1fr; }
+      .filter-bar { gap: 0.6rem; }
+      .filter-count { margin-left: 0; }
+      .hide-mobile { display: none; }
+      table { min-width: 360px; }
+      td, th { padding: 0.6rem 0.5rem; }
+      .action-btn { padding: 0.15rem 0.4rem; font-size: 0.65rem; }
+    }
+
+    @media (max-width: 480px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>PrānaPure Investor Pipeline</h1>
+    <span class="timestamp">Generated 2026-05-24 05:48 · Run /dashboard to refresh</span>
+  </div>
+
+  <div class="progress-bar">
+    <div class="seg-a" style="width:25.0%"></div>
+    <div class="seg-b" style="width:46.4%"></div>
+    <div class="seg-c" style="width:17.9%"></div>
+    <div class="seg-d" style="width:10.7%"></div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card card-total"><div class="number">28</div><div class="label">Total</div></div>
+    <div class="summary-card card-a"><div class="number">7</div><div class="label">Grade A</div></div>
+    <div class="summary-card card-b"><div class="number">13</div><div class="label">Grade B</div></div>
+    <div class="summary-card card-c"><div class="number">5</div><div class="label">Grade C</div></div>
+    <div class="summary-card card-d"><div class="number">3</div><div class="label">Grade D/F</div></div>
+    <div class="summary-card card-thesis"><div class="number">7</div><div class="label">Thesis Reports</div></div>
+    <div class="summary-card card-email"><div class="number">14</div><div class="label">Emails Drafted</div></div>
+    <div class="summary-card card-pdf"><div class="number">14</div><div class="label">One-Pagers</div></div>
+    <div class="summary-card card-conflict"><div class="number">0</div><div class="label">Conflicts ⚠</div></div>
+    <div class="summary-card card-ok"><div class="number">0</div><div class="label">Same-Fund ↗</div></div>
+    <div class="summary-card card-low-quality"><div class="number">0</div><div class="label">Low Quality 🔴</div></div>
+    <div class="summary-card card-r-draft"><div class="number">14</div><div class="label">Needs Review</div></div>
+    <div class="summary-card card-r-reviewed"><div class="number">0</div><div class="label">Reviewed</div></div>
+    <div class="summary-card card-r-approved"><div class="number">0</div><div class="label">Approved ✓</div></div>
+    <div class="summary-card card-r-sent"><div class="number">0</div><div class="label">Sent →</div></div>
+  </div>
+
+  <div class="action-summary">
+    <div class="action-banner banner-green">
+      <span class="icon">✅</span>
+      <div class="text">
+        <strong>Ready to send: 0 emails approved</strong>
+        <span>Run /review all to start approving drafts</span>
+      </div>
+    </div>
+    <div class="action-banner banner-orange">
+      <span class="icon">📄</span>
+      <div class="text">
+        <strong>Missing materials: 6 A/B investors need PDFs</strong>
+        <span>Run /one-pager {id} for each missing</span>
+      </div>
+    </div>
+    <div class="action-banner banner-red">
+      <span class="icon">✍️</span>
+      <div class="text">
+        <strong>Action needed: 6 A/B investors have no email draft</strong>
+        <span>Run /outreach-gen {id} to generate emails</span>
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="funnel-section">
+    <div class="funnel-title">Conversion Funnel</div>
+    <div class="funnel-stages">
+      <div class="funnel-stage funnel-drafted">
+        <div class="funnel-num">10</div>
+        <div class="funnel-label">Drafted</div>
+        <div class="funnel-pct">awaiting review</div>
+      </div>
+      <div class="funnel-arrow">→</div>
+      <div class="funnel-stage funnel-sent">
+        <div class="funnel-num">1</div>
+        <div class="funnel-label">Sent</div>
+        <div class="funnel-pct">9% of drafted</div>
+      </div>
+      <div class="funnel-arrow">→</div>
+      <div class="funnel-stage funnel-replied">
+        <div class="funnel-num">0</div>
+        <div class="funnel-label">Replied</div>
+        <div class="funnel-pct">0% reply rate</div>
+      </div>
+      <div class="funnel-arrow">→</div>
+      <div class="funnel-stage funnel-meetings">
+        <div class="funnel-num">0</div>
+        <div class="funnel-label">Meeting</div>
+        <div class="funnel-pct">0% of replied</div>
+      </div>
+      <div class="funnel-arrow">→</div>
+      <div class="funnel-stage funnel-termsheet">
+        <div class="funnel-num">0</div>
+        <div class="funnel-label">Term Sheet</div>
+        <div class="funnel-pct">0% of meetings</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span class="filter-label">Grade</span>
+      <button class="filter-btn grade-btn active" onclick="setGrade('all', this)">All</button>
+      <button class="filter-btn grade-btn" onclick="setGrade('A', this)">A</button>
+      <button class="filter-btn grade-btn" onclick="setGrade('B', this)">B</button>
+      <button class="filter-btn grade-btn" onclick="setGrade('C', this)">C</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Status</span>
+      <button class="filter-btn status-btn active" onclick="setStatus('all', this)">All</button>
+      <button class="filter-btn status-btn" onclick="setStatus('drafted', this)">Drafted</button>
+      <button class="filter-btn status-btn" onclick="setStatus('contacted', this)">Contacted</button>
+      <button class="filter-btn status-btn" onclick="setStatus('replied', this)">Replied</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Search</span>
+      <input id="search-input" class="search-input" type="text" placeholder="Investor name…" oninput="applyFilters()">
+    </div>
+    <span class="filter-count">Showing <span id="filter-count">28</span> of 28</span>
+  </div>
+
+  <div class="table-container">
+    <div class="table-header">
+      <h2>Ranked Investor Table</h2>
+      <span style="font-size:0.75rem;color:#64748b">Click row → open website &nbsp;|&nbsp; PDF/Email/Thesis → open file</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Firm</th>
+            <th>Score</th>
+            <th>Grade</th>
+            <th class="hide-mobile">Thesis</th>
+            <th class="hide-mobile">Research</th>
+            <th>Email</th>
+            <th class="hide-mobile">PDF</th>
+            <th class="hide-mobile">Status</th>
+            <th class="hide-mobile">Quality</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr class="investor-row" data-grade="A" data-status="outreach_drafted" data-firm="Contrarian Ventures" onclick="window.open('https://cvc.vc', '_blank')">
+        <td class="rank-cell">1</td>
+        <td class="firm-cell">
+          <span class="firm-name">Contrarian Ventures</span>
+        </td>
+        <td class="score-cell">95</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#22c55e">A</span>
+        </td>
+        <td class="thesis-cell hide-mobile">98</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 50/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/contrarian-ventures-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/contrarian-ventures-email.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><a class="action-btn btn-thesis" href="cache/previews/contrarian-ventures-thesis.md.html" target="_blank" onclick="event.stopPropagation()">Thesis</a><button class="action-btn btn-copy" id="copy-contrarian-ventures" onclick="event.stopPropagation(); copyEmail('contrarian-ventures', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="A" data-status="not_contacted" data-firm="Pale Blue Dot" onclick="window.open('https://paleblue.vc', '_blank')">
+        <td class="rank-cell">2</td>
+        <td class="firm-cell">
+          <span class="firm-name">Pale Blue Dot</span>
+        </td>
+        <td class="score-cell">92</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#22c55e">A</span>
+        </td>
+        <td class="thesis-cell hide-mobile">95</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 50/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/pale-blue-dot-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/pale-blue-dot-email.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><a class="action-btn btn-thesis" href="cache/previews/pale-blue-dot-thesis.md.html" target="_blank" onclick="event.stopPropagation()">Thesis</a><button class="action-btn btn-copy" id="copy-pale-blue-dot" onclick="event.stopPropagation(); copyEmail('pale-blue-dot', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="A" data-status="outreach_sent" data-firm="Founderful" onclick="window.open('https://founderful.com', '_blank')">
+        <td class="rank-cell">3</td>
+        <td class="firm-cell">
+          <span class="firm-name">Founderful</span>
+        </td>
+        <td class="score-cell">90</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#22c55e">A</span>
+        </td>
+        <td class="thesis-cell hide-mobile">78</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-sent">outreach sent</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/founderful-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/founderful-email.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><a class="action-btn btn-thesis" href="cache/previews/founderful-thesis.md.html" target="_blank" onclick="event.stopPropagation()">Thesis</a><button class="action-btn btn-copy" id="copy-founderful" onclick="event.stopPropagation(); copyEmail('founderful', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="A" data-status="outreach_drafted" data-firm="Specialist VC" onclick="window.open('https://specialistvc.com', '_blank')">
+        <td class="rank-cell">4</td>
+        <td class="firm-cell">
+          <span class="firm-name">Specialist VC</span>
+        </td>
+        <td class="score-cell">88</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#22c55e">A</span>
+        </td>
+        <td class="thesis-cell hide-mobile">92</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 50/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/specialist-vc-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/specialist-vc-email.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><a class="action-btn btn-thesis" href="cache/previews/specialist-vc-thesis.md.html" target="_blank" onclick="event.stopPropagation()">Thesis</a><button class="action-btn btn-copy" id="copy-specialist-vc" onclick="event.stopPropagation(); copyEmail('specialist-vc', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="A" data-status="outreach_drafted" data-firm="Tera Ventures" onclick="window.open('https://tera.vc', '_blank')">
+        <td class="rank-cell">5</td>
+        <td class="firm-cell">
+          <span class="firm-name">Tera Ventures</span>
+        </td>
+        <td class="score-cell">88</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#22c55e">A</span>
+        </td>
+        <td class="thesis-cell hide-mobile">75</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/tera-ventures-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/tera-ventures-email.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><a class="action-btn btn-thesis" href="cache/previews/tera-ventures-thesis.md.html" target="_blank" onclick="event.stopPropagation()">Thesis</a><button class="action-btn btn-copy" id="copy-tera-ventures" onclick="event.stopPropagation(); copyEmail('tera-ventures', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="A" data-status="outreach_drafted" data-firm="PT1 Ventures" onclick="window.open('https://pt1.vc', '_blank')">
+        <td class="rank-cell">6</td>
+        <td class="firm-cell">
+          <span class="firm-name">PT1 Ventures</span>
+        </td>
+        <td class="score-cell">86</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#22c55e">A</span>
+        </td>
+        <td class="thesis-cell hide-mobile">88</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/pt1-ventures-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/pt1-ventures-email-2026-05-05.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><a class="action-btn btn-thesis" href="cache/previews/pt1-ventures-thesis.md.html" target="_blank" onclick="event.stopPropagation()">Thesis</a><button class="action-btn btn-copy" id="copy-pt1-ventures" onclick="event.stopPropagation(); copyEmail('pt1-ventures', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="not_contacted" data-firm="Change Ventures" onclick="window.open('https://change.vc', '_blank')">
+        <td class="rank-cell">7</td>
+        <td class="firm-cell">
+          <span class="firm-name">Change Ventures</span>
+        </td>
+        <td class="score-cell">85</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">72</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/change-ventures-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/change-ventures-email-2026-05-05.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><a class="action-btn btn-thesis" href="cache/previews/change-ventures-thesis.md.html" target="_blank" onclick="event.stopPropagation()">Thesis</a><button class="action-btn btn-copy" id="copy-change-ventures" onclick="event.stopPropagation(); copyEmail('change-ventures', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="identified" data-firm="Planet A Ventures" onclick="window.open('https://planet-a.com', '_blank')">
+        <td class="rank-cell">8</td>
+        <td class="firm-cell">
+          <span class="firm-name">Planet A Ventures</span>
+        </td>
+        <td class="score-cell">84</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">90</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-identified">identified</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/planet-a-ventures-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/planet-a-ventures-email-2026-05-06.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><button class="action-btn btn-copy" id="copy-planet-a-ventures" onclick="event.stopPropagation(); copyEmail('planet-a-ventures', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="outreach_drafted" data-firm="Maki.vc" onclick="window.open('https://maki.vc', '_blank')">
+        <td class="rank-cell">9</td>
+        <td class="firm-cell">
+          <span class="firm-name">Maki.vc</span>
+        </td>
+        <td class="score-cell">83</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">70</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/maki-vc-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/maki-vc-email-2026-05-06.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><button class="action-btn btn-copy" id="copy-maki-vc" onclick="event.stopPropagation(); copyEmail('maki-vc', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="outreach_drafted" data-firm="Vsquared Ventures" onclick="window.open('https://vsquared.vc', '_blank')">
+        <td class="rank-cell">10</td>
+        <td class="firm-cell">
+          <span class="firm-name">Vsquared Ventures</span>
+        </td>
+        <td class="score-cell">82</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">80</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/vsquared-ventures-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/vsquared-ventures-email-2026-05-06.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><button class="action-btn btn-copy" id="copy-vsquared-ventures" onclick="event.stopPropagation(); copyEmail('vsquared-ventures', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="outreach_drafted" data-firm="Norrsken VC" onclick="window.open('https://norrsken.vc', '_blank')">
+        <td class="rank-cell">11</td>
+        <td class="firm-cell">
+          <span class="firm-name">Norrsken VC</span>
+        </td>
+        <td class="score-cell">81</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">75</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/norrsken-vc-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/norrsken-vc-email-2026-05-06.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><button class="action-btn btn-copy" id="copy-norrsken-vc" onclick="event.stopPropagation(); copyEmail('norrsken-vc', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="not_contacted" data-firm="Karma Ventures" onclick="window.open('https://karma.vc', '_blank')">
+        <td class="rank-cell">12</td>
+        <td class="firm-cell">
+          <span class="firm-name">Karma Ventures</span>
+        </td>
+        <td class="score-cell">80</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">72</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="not_contacted" data-firm="Force Over Mass" onclick="window.open('https://forceovermass.com', '_blank')">
+        <td class="rank-cell">13</td>
+        <td class="firm-cell">
+          <span class="firm-name">Force Over Mass</span>
+        </td>
+        <td class="score-cell">78</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">82</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="not_contacted" data-firm="EIT Climate-KIC" onclick="window.open('https://climate-kic.org', '_blank')">
+        <td class="rank-cell">14</td>
+        <td class="firm-cell">
+          <span class="firm-name">EIT Climate-KIC</span>
+        </td>
+        <td class="score-cell">76</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">78</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="not_contacted" data-firm="Breakthrough Energy Fellows" onclick="window.open('https://breakthroughenergy.org/investing/fellows', '_blank')">
+        <td class="rank-cell">15</td>
+        <td class="firm-cell">
+          <span class="firm-name">Breakthrough Energy Fellows</span>
+        </td>
+        <td class="score-cell">74</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">85</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="identified" data-firm="AENU" onclick="window.open('https://aenu.com', '_blank')">
+        <td class="rank-cell">16</td>
+        <td class="firm-cell">
+          <span class="firm-name">AENU</span>
+        </td>
+        <td class="score-cell">70</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">80</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-identified">identified</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="not_contacted" data-firm="2150" onclick="window.open('https://2150.vc', '_blank')">
+        <td class="rank-cell">17</td>
+        <td class="firm-cell">
+          <span class="firm-name">2150</span>
+        </td>
+        <td class="score-cell">70</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">82</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="C" data-status="not_contacted" data-firm="World Fund" onclick="window.open('https://world.fund', '_blank')">
+        <td class="rank-cell">18</td>
+        <td class="firm-cell">
+          <span class="firm-name">World Fund</span>
+        </td>
+        <td class="score-cell">65</td>
+        <td class="grade-cell">
+          <span class="grade-badge grade-badge-filtered" style="background:#eab308" title="Filtered: Check size: €1M min vs your €150K ask + Stage: Seed/Series A, you're pre-seed">C</span>
+        </td>
+        <td class="thesis-cell hide-mobile">80</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="C" data-status="identified" data-firm="Rubio Impact Ventures" onclick="window.open('https://rubioimpactventures.com', '_blank')">
+        <td class="rank-cell">19</td>
+        <td class="firm-cell">
+          <span class="firm-name">Rubio Impact Ventures</span>
+        </td>
+        <td class="score-cell">63</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#eab308">C</span>
+        </td>
+        <td class="thesis-cell hide-mobile">65</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-identified">identified</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="C" data-status="application_submitted" data-firm="EIC Accelerator" onclick="window.open('https://eic.ec.europa.eu/eic-funding/eic-accelerator_en', '_blank')">
+        <td class="rank-cell">20</td>
+        <td class="firm-cell">
+          <span class="firm-name">EIC Accelerator</span>
+        </td>
+        <td class="score-cell">63</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#eab308">C</span>
+        </td>
+        <td class="thesis-cell hide-mobile">70</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-application-submitted">application submitted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="C" data-status="not_contacted" data-firm="Congruent Ventures" onclick="window.open('https://congruentvc.com', '_blank')">
+        <td class="rank-cell">21</td>
+        <td class="firm-cell">
+          <span class="firm-name">Congruent Ventures</span>
+        </td>
+        <td class="score-cell">58</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#eab308">C</span>
+        </td>
+        <td class="thesis-cell hide-mobile">72</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="C" data-status="not_contacted" data-firm="Lowercarbon Capital" onclick="window.open('https://lowercarbon.com', '_blank')">
+        <td class="rank-cell">22</td>
+        <td class="firm-cell">
+          <span class="firm-name">Lowercarbon Capital</span>
+        </td>
+        <td class="score-cell">55</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#eab308">C</span>
+        </td>
+        <td class="thesis-cell hide-mobile">75</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="D" data-status="not_contacted" data-firm="Clean Energy Ventures" onclick="window.open('https://cleanenergyventures.com', '_blank')">
+        <td class="rank-cell">23</td>
+        <td class="firm-cell">
+          <span class="firm-name">Clean Energy Ventures</span>
+        </td>
+        <td class="score-cell">52</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#ef4444">D</span>
+        </td>
+        <td class="thesis-cell hide-mobile">60</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="D" data-status="not_contacted" data-firm="Obvious Ventures" onclick="window.open('https://obvious.com', '_blank')">
+        <td class="rank-cell">24</td>
+        <td class="firm-cell">
+          <span class="firm-name">Obvious Ventures</span>
+        </td>
+        <td class="score-cell">50</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#ef4444">D</span>
+        </td>
+        <td class="thesis-cell hide-mobile">55</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="D" data-status="not_contacted" data-firm="Collaborative Fund" onclick="window.open('https://collaborativefund.com', '_blank')">
+        <td class="rank-cell">25</td>
+        <td class="firm-cell">
+          <span class="firm-name">Collaborative Fund</span>
+        </td>
+        <td class="score-cell">48</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#ef4444">D</span>
+        </td>
+        <td class="thesis-cell hide-mobile">50</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell status-no">&#8212;</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-not-contacted">not contacted</span></td>
+        <td class="dq-cell hide-mobile"><span style="color:#334155">—</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="A" data-status="outreach_drafted" data-firm="SFV (SmartCap Fund Ventures)" onclick="window.open('https://sfv.ee', '_blank')">
+        <td class="rank-cell">99</td>
+        <td class="firm-cell">
+          <span class="firm-name">SFV (SmartCap Fund Ventures)</span>
+        </td>
+        <td class="score-cell">89</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#22c55e">A</span>
+        </td>
+        <td class="thesis-cell hide-mobile">—</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 50/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/sfv-estonia-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/sfv-estonia-email-2026-05-06.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><button class="action-btn btn-copy" id="copy-sfv-estonia" onclick="event.stopPropagation(); copyEmail('sfv-estonia', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="outreach_drafted" data-firm="Triple Impact Ventures" onclick="window.open('https://tripleimpact.vc', '_blank')">
+        <td class="rank-cell">99</td>
+        <td class="firm-cell">
+          <span class="firm-name">Triple Impact Ventures</span>
+        </td>
+        <td class="score-cell">83</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">—</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 50/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/triple-impact-ventures-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/triple-impact-ventures-email-2026-05-06.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><button class="action-btn btn-copy" id="copy-triple-impact-ventures" onclick="event.stopPropagation(); copyEmail('triple-impact-ventures', this)">Copy</button></td>
+      </tr>
+
+      <tr class="investor-row" data-grade="B" data-status="outreach_drafted" data-firm="Speedinvest" onclick="window.open('https://speedinvest.com', '_blank')">
+        <td class="rank-cell">99</td>
+        <td class="firm-cell">
+          <span class="firm-name">Speedinvest</span>
+        </td>
+        <td class="score-cell">70</td>
+        <td class="grade-cell">
+          <span class="grade-badge" style="background:#3b82f6">B</span>
+        </td>
+        <td class="thesis-cell hide-mobile">—</td>
+        <td class="status-no hide-mobile">&#8212;</td>
+        <td class="email-cell review-draft">✉ draft</td>
+        <td class="status-yes hide-mobile">&#10003;</td>
+        <td class="status-cell hide-mobile"><span class="status-tag status-outreach-drafted">outreach drafted</span></td>
+        <td class="dq-cell hide-mobile"><span class="dq-dot" title="Data quality: 70/100">🟡</span></td>
+        <td class="actions-cell" onclick="event.stopPropagation()"><a class="action-btn btn-pdf" href="outreach/one-pagers/speedinvest-exec-summary.pdf" target="_blank" onclick="event.stopPropagation()">PDF</a><a class="action-btn btn-email" href="cache/previews/speedinvest-email-2026-05-06.md.html" target="_blank" onclick="event.stopPropagation()">Email</a><button class="action-btn btn-copy" id="copy-speedinvest" onclick="event.stopPropagation(); copyEmail('speedinvest', this)">Copy</button></td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    pitch-ops pipeline dashboard &middot; generated by /dashboard &middot; run again to refresh
+  </div>
+
+  <script>
+    // Email contents for clipboard (embedded at generation time)
+    const emailContents = {"change-ventures":"# Outreach Email — Change Ventures\n\n**To:** Andris K. Berzins (Managing Partner)\n**From:** Aritra Hom Roy <pranapure.bio@gmail.com>\n**Subject:** Riga-based deep-tech — bio air purification + water generation\n\n---\n\nHi Andris,\n\nI'm building PrānaPure from Riga through OSA Ventures — biological air purification + atmospheric water generation in a single device. No filters, zero waste, net-negative carbon. Like Aerones brought deep-tech robotics from the Baltics to global markets, we're doing the same with biological hardware.\n\nQuick traction:\n- Lab-validated prototype: 94% VOC removal, 2L/day water from air\n- 2 LOIs from Latvian office operators (340 units)\n- University of Latvia R&D partnership\n- EIC Accelerator submitted (€2.5M, decision Q3 2026)\n\nI'm 17, running this from the same Riga ecosystem you helped build through TechHub. We're raising €150K pre-seed on a SAFE — would love to chat as a fellow Riga operator.\n\nOne-pager attached. Do you have 20 minutes this month?\n\nBest,\nAritra Hom Roy\nFounder, PrānaPure\npranapure.netlify.app\n\n---\n\n**Word count:** 139\n**Attachment:** change-ventures-exec-summary.pdf\n**Strategy:** Lead with Riga ecosystem connection. Andris co-founded TechHub Riga — maximum local credibility. Aerones as deep-tech hardware precedent.\n**Follow-up trigger:** 7 days if no reply → FU #1\n","contrarian-ventures":"# Email Draft: Contrarian Ventures\n\n**To:** Tomas Kemtys (Managing Partner)\n**Subject:** European founders building climate-resilient infrastructure — PrānaPure\n\n---\n\nHi Tomas,\n\nYour portfolio's focus on **buildings and resilience infrastructure** (I'm thinking SatelliteVu) resonates with what we're building at PrānaPure.\n\nWe're combining bio-filtration with atmospheric water generation—a single device solving two massive problems: indoor air quality (WHO: 3.8M deaths/year) and water scarcity. Prototype v2.1 is validated. We're part of the OSA Ventures cohort in Riga and selected for the UN Tourism Challenge pilot in Malta.\n\n**Founder-first. Climate always.**—your thesis is our playbook.\n\nWe're raising €150K pre-seed, closing Q4 2026. Thinking you'd see the potential in biological systems solving hard European problems.\n\nWould you be open to 15 minutes to share what we're building?\n\nBest,\nAritra Hom Roy\nFounder & CEO, PrānaPure\nOSA Ventures Cohort 2026\npranapure.bio@gmail.com\n\n---\n\n**Status:** DRAFT — Pending founder review before sending\n**Word Count:** 128 words\n","founderful":"# Email Draft: Founderful\n\n**To:** Founderful\n**Subject:** Pre-seed climate founder — biological air + water innovation\n\n---\n\nHi,\n\nYour thesis: **back founders before product-market fit**. That's exactly where PrānaPure is—and exactly what we need.\n\nWe're building bio-filtration + atmospheric water generation (no filters, no plastic waste). Prototype v2.1 is validated. We have LOIs from Latvian office operators, a University of Latvia R&D partnership, and selection for the UN Tourism Challenge pilot in Malta.\n\nFounders: 17-year-old CEO (OSA Ventures cohort), technical co-founder from Myporsia.\n\n**Ask:** €150K | **Timeline:** Q4 2026 close\n\nWe move fast. Would love 15 minutes to show you the product and traction.\n\nBest,\nAritra Hom Roy\nFounder & CEO, PrānaPure\nOSA Ventures Cohort 2026\npranapure.bio@gmail.com\n\n---\n\n**Status:** DRAFT — Pending founder review before sending\n**Word Count:** 128 words\n","maki-vc":"# Outreach Email — Maki.vc\n\n**To:** Kai Lemmetty (Partner)\n**From:** Aritra Hom Roy <pranapure.bio@gmail.com>\n**Subject:** Pre-seed deep tech from the Baltics — bio air + water in one device\n\n---\n\nHi Kai,\n\nI'm building PrānaPure through OSA Ventures in Riga — a biological air purification and atmospheric water generation system. Live microorganisms replace filters and membranes entirely: 94% VOC removal, 2L clean water generated per day, net-negative carbon footprint.\n\nLike Onego Bio used synthetic biology to rebuild food systems, we're rebuilding indoor air and water infrastructure with biology.\n\nWhat we have:\n- Lab-validated prototype with University of Latvia R&D partnership\n- 2 LOIs from Latvian office operators (340 units)\n- EIC Accelerator submitted (€2.5M, Q3 decision)\n- Raising €150K pre-seed on a SAFE\n\nI'm 17, this is my first company, and it's moving fast. One-pager attached — would 20 minutes work this month?\n\nBest,\nAritra Hom Roy\nFounder, PrānaPure\npranapure.netlify.app\n\n---\n\n**Word count:** 141\n**Attachment:** maki-vc-exec-summary.pdf\n**Strategy:** Lead with Onego Bio parallel — bio-engineering as the new materials. Nordic deep tech connection. Precise traction metrics, no vague claims.\n**Follow-up trigger:** 7 days if no reply → FU #1\n","norrsken-vc":"# Outreach Email — Norrsken VC (Evolve Fund)\n\n**To:** Norrsken Evolve Team\n**From:** Aritra Hom Roy <pranapure.bio@gmail.com>\n**Subject:** Pre-seed impact — bio air purification + clean water, Riga/Europe\n\n---\n\nHi Norrsken Evolve,\n\nI'm building PrānaPure — biological air purification and atmospheric water generation in a single device, launched from Riga via OSA Ventures accelerator. Live microorganism colonies replace every filter and membrane: 94% VOC removal, 2 liters of clean water from air per day, net-negative carbon.\n\nMeasurable impact from day one:\n- Indoor air quality directly tied to cognitive performance and health outcomes\n- Clean water from ambient air — no infrastructure, no logistics\n- Replaces 12 plastic filter cartridges/year per unit with zero waste biology\n\nTraction:\n- 2 LOIs from Latvian office operators (340 units)\n- University of Latvia R&D partnership\n- EIC Accelerator submitted (€2.5M, Q3 decision)\n- Raising €150K pre-seed on SAFE\n\nNorrsken Evolve's impact-first mandate is exactly the lens we optimize for. One-pager attached — 20 minutes this month?\n\nBest,\nAritra Hom Roy\nFounder, PrānaPure | pranapure.netlify.app\n\n---\n\n**Word count:** 158\n**Attachment:** norrsken-vc-exec-summary.pdf\n**Strategy:** Lead with measurable impact metrics (the Norrsken filter). Evolve fund is specifically pre-seed. €150K vs €250K first-check — frame as flexible, open to their terms. Health + climate + water = 3 of their impact pillars.\n**Follow-up trigger:** 7 days if no reply → FU #1\n","pale-blue-dot":"# Email Draft: Pale Blue Dot\n\n**To:** Hampus Jakobsson (GP)\n**Subject:** Climate resilience through biological innovation — PrānaPure\n\n---\n\nHi Hampus,\n\nYour thesis—**companies that directly reduce carbon or increase climate resilience**—is exactly what PrānaPure embodies. Your portfolio (Phytoponics, Agreena) shows you back founders tackling systemic environmental problems. We're in that camp.\n\nWe're building bio-filtration + atmospheric water generation in one device. No filters. No plastic waste. Net-negative carbon. For water-stressed regions like Malta (where we're piloting via the UN Tourism Challenge) and Europe.\n\nPrototype v2.1 validated. OSA Ventures cohort. €150K pre-seed raise, Q4 2026 close.\n\nWould love 15 minutes to walk you through the thesis and traction.\n\nBest,\nAritra Hom Roy\nFounder & CEO, PrānaPure\nOSA Ventures Cohort 2026\npranapure.bio@gmail.com\n\n---\n\n**Status:** DRAFT — Pending founder review before sending\n**Word Count:** 135 words\n","planet-a-ventures":"# Outreach Email — Planet A Ventures\n\n**To:** Investment Team, Planet A Ventures\n**From:** Aritra Hom Roy <pranapure.bio@gmail.com>\n**Subject:** Science-backed: bio air + water generation — climate, waste, resource impact\n\n---\n\nHi Planet A team,\n\nYour four pillars — climate mitigation, waste reduction, resource savings, biodiversity — are exactly what PrānaPure delivers in a single device. Living microorganism colonies replace every filter and membrane: 94% VOC removal + 2 liters of potable water generated from ambient air daily. Zero plastic filter waste. Net-negative carbon.\n\nTraction:\n- Lab-validated prototype + University of Latvia R&D partnership\n- 2 LOIs from Latvian office operators (340 units)\n- EIC Accelerator submitted (€2.5M, Q3 decision)\n- Selected: UN Tourism Challenge, Malta pilot Q4 2026\n\nWe're raising €150K pre-seed on SAFE — I know your typical check is larger. Happy to connect with a view to your seed round as validation builds. One-pager attached.\n\nBest,\nAritra Hom Roy\nFounder, PrānaPure | pranapure.netlify.app\n\n---\n\n**Word count:** 144\n**Attachment:** planet-a-ventures-exec-summary.pdf\n**Strategy:** Mirror their 4 impact pillars explicitly. Acknowledge check size honestly. Science-first framing (LCA-ready). EIC grant = validation they respect.\n**Note:** karma-ventures SKIPPED — C-grade (stage mismatch: late seed/Series A only, not pre-seed)\n**Follow-up trigger:** 7 days if no reply → FU #1\n","pt1-ventures":"# Email Draft: PT1 Ventures\n\n**To:** PT1 Ventures Partner\n**Subject:** Building resilience through biology — PrānaPure\n\n---\n\nHi,\n\nPT1's thesis on infrastructure resilience and climate adaptation for buildings is exactly where we're building.\n\nPrānaPure is a biological air purification and atmospheric water generation device for indoor environments. Our living biofilm substrate removes 94% of VOCs and particulates while condensing humidity into potable water — making buildings resilient to both air quality and water scarcity, with zero filter waste.\n\nWhere we are:\n- 2 LOIs from Latvian office park operators (340 units pipeline)\n- Selected for UN Tourism Challenge in Malta — Q4 2026 pilot in climate-stressed buildings\n- MOU with University of Latvia for R&D partnership\n- EIC Accelerator application submitted (€2.5M, decision Q3 2026)\n\nWe're raising €150K pre-seed (SAFE) to fund the Malta pilot and CE certification, closing Q4 2026.\n\nWould you be open to 15 minutes to share what we're building?\n\nBest,\nAritra Hom Roy\nFounder & CEO, PrānaPure\nOSA Ventures Cohort 2026\npranapure.bio@gmail.com\n\n---\n\n**Status:** DRAFT — Pending founder review before sending\n**Word Count:** 148 words\n**Score:** 86/100 (A)\n","sfv-estonia":"# Outreach Email — SFV (SmartCap Fund Ventures)\n\n**To:** SFV Investment Team\n**From:** Aritra Hom Roy <pranapure.bio@gmail.com>\n**Subject:** Baltic pre-seed deep tech — bio air purification + water generation, Riga\n\n---\n\nHi SFV team,\n\nYou back Baltic founders solving sustainability problems from within the region. PrānaPure is exactly that — biological air purification and atmospheric water generation built in Riga through OSA Ventures. Living microorganism colonies replace every filter: 94% VOC removal, 2 liters of clean water from air daily, net-negative carbon.\n\nTraction:\n- Lab-validated prototype + University of Latvia R&D partnership\n- 2 LOIs from Latvian office operators (340 units)\n- EIC Accelerator submitted (€2.5M, Q3 decision)\n- UN Tourism Challenge selected, Malta pilot Q4 2026\n\nRaising €150K pre-seed on a SAFE — well within your range. One-pager attached. 20 minutes this month?\n\nBest,\nAritra Hom Roy\nFounder, PrānaPure | pranapure.netlify.app\n\n---\n\n**Word count:** 132\n**Attachment:** sfv-estonia-exec-summary.pdf\n**Strategy:** Baltic-to-Baltic pitch. SmartCap = government validation credibility. Check size exact match.\n**Follow-up trigger:** 7 days if no reply → FU #1\n","specialist-vc":"# Email Draft: Specialist VC\n\n**To:** Specialist VC\n**Subject:** Biotech deep-tech from Baltics — PrānaPure\n\n---\n\nHi,\n\nYour thesis resonates: **deep-tech and biotech founders in Nordics and Baltics with global potential**. That's us.\n\nPrānaPure combines living biofilm substrates (proprietary, defensible IP) with atmospheric water generation—solving air quality and water scarcity simultaneously. Not a gadget. A platform.\n\nYour portfolio (Solar Foods, Spinnova) shows you back founders tackling hard biological problems at scale. We're in that lineage.\n\nPrototype v2.1 validated. OSA Ventures cohort, Riga-based team. Selected for UN Tourism Challenge Malta pilot. €150K pre-seed, Q4 2026.\n\nThe Baltics-to-Europe angle matters. You noted our network is valuable. Proved it.\n\n15 minutes to walk through the tech and traction?\n\nBest,\nAritra Hom Roy\nFounder & CEO, PrānaPure\nOSA Ventures Cohort 2026\npranapure.bio@gmail.com\n\n---\n\n**Status:** DRAFT — Pending founder review before sending\n**Word Count:** 144 words\n","speedinvest":"# Outreach Email — Speedinvest\n\n**To:** Climate + Industrial Tech Team, Speedinvest\n**From:** Aritra Hom Roy <pranapure.bio@gmail.com>\n**Subject:** Deep tech for building resilience — bio air purification + AWG, pre-seed\n\n---\n\nHi Speedinvest team,\n\nYou back founders building hard tech for industrial and climate applications. PrānaPure puts biology to work inside buildings: living microorganism colonies replace HVAC filtration systems and water dispensers — 94% VOC removal, 2 liters of potable water from ambient air per day. Net-negative carbon, zero plastic waste.\n\nTraction:\n- Lab-validated prototype + University of Latvia R&D partnership\n- 2 LOIs from office operators in Latvia (340 units)\n- EIC Accelerator submitted (€2.5M, Q3 decision)\n- Raising €150K pre-seed via OSA Ventures accelerator, Riga\n\nI know your typical check is larger — happy to connect now with a view to a seed round conversation. One-pager attached.\n\nBest,\nAritra Hom Roy\nFounder, PrānaPure | pranapure.netlify.app\n\n---\n\n**Word count:** 142\n**Attachment:** speedinvest-exec-summary.pdf\n**Strategy:** Acknowledge check size honestly. Position as early relationship for seed participation. Industrial + climate tech framing matches their sector focus.\n**Follow-up trigger:** 7 days if no reply → FU #1\n","tera-ventures":"# Email Draft: Tera Ventures\n\n**To:** Tera Ventures\n**Subject:** Ambitious Baltic founder solving global air + water — PrānaPure\n\n---\n\nHi,\n\nYour thesis: **ambitious Baltic founders solving global problems**. That's the playbook.\n\nI'm 17, leading PrānaPure out of OSA Ventures (Riga cohort 2026). We're building bio-filtration + atmospheric water generation—one device, two €7B problems solved. Prototype validated. No filters. No plastic. Net-negative carbon.\n\n**Traction:** LOIs from 340 units (Latvian office operators). University of Latvia R&D partnership. Selected for UN Tourism Challenge Malta pilot.\n\n**Ask:** €150K pre-seed | **Timeline:** Q4 2026\n\nI'm not playing startup. This is my life's work. You back ambitious founders. Let's talk.\n\n15 minutes?\n\nBest,\nAritra Hom Roy\nFounder & CEO, PrānaPure\nOSA Ventures Cohort 2026\npranapure.bio@gmail.com\n\n---\n\n**Status:** DRAFT — Pending founder review before sending\n**Word Count:** 130 words\n","triple-impact-ventures":"# Outreach Email — Triple Impact Ventures\n\n**To:** Investment Team, Triple Impact Ventures\n**From:** Aritra Hom Roy <pranapure.bio@gmail.com>\n**Subject:** Triple impact: clean air + clean water + zero waste — PrānaPure pre-seed\n\n---\n\nHi Triple Impact team,\n\nYour mandate is backing founders where environmental, social, and economic impact stack together. PrānaPure delivers all three in a single device: biological air purification + atmospheric water generation. No filters, no plastic waste — 94% VOC removal and 2 liters of clean water generated from ambient air daily. Net-negative carbon.\n\nTraction:\n- Lab-validated prototype, University of Latvia R&D partnership\n- 2 LOIs from Latvian office operators (340 units pipeline)\n- EIC Accelerator submitted (€2.5M, decision Q3 2026)\n- Selected: UN Tourism Challenge, Malta pilot Q4 2026\n\nRaising €150K pre-seed on SAFE — matches your check range exactly. One-pager attached. Would love 20 minutes.\n\nBest,\nAritra Hom Roy\nFounder, PrānaPure | pranapure.netlify.app\n\n---\n\n**Word count:** 134\n**Attachment:** triple-impact-ventures-exec-summary.pdf\n**Strategy:** Open with their \"triple impact\" framing mirrored directly. €150K exact check match = no sizing friction. Vienna co-investor = can join alongside a lead.\n**Follow-up trigger:** 7 days if no reply → FU #1\n","vsquared-ventures":"# Outreach Email — Vsquared Ventures\n\n**To:** Investment Team, Vsquared Ventures\n**From:** Aritra Hom Roy <pranapure.bio@gmail.com>\n**Subject:** Tech-bio meets energy transition — bio air purification + AWG, pre-seed\n\n---\n\nHi Vsquared team,\n\nI'm building PrānaPure — a tech-bio system that replaces mechanical air filters and water purifiers with live microorganisms. One device: 94% VOC removal + 2 liters of clean water generated from air daily. No filters, no membranes, net-negative carbon.\n\nThis sits at the intersection of two of your GGTs: tech-bio (synthetic biology platform) and energy transition (dramatically lower energy vs. HVAC filtration and water logistics).\n\nCurrent status:\n- Lab prototype validated with University of Latvia\n- 2 LOIs from office operators (340 units, €340K revenue potential)\n- EIC Accelerator submitted (€2.5M grant, Q3 decision)\n- Pre-seed: €150K SAFE via OSA Ventures accelerator, Riga\n\nI know your typical check is larger — I'd value your perspective on the tech-bio opportunity here even if the round size isn't a fit today. One-pager attached.\n\nBest,\nAritra Hom Roy\nFounder, PrānaPure\npranapure.netlify.app\n\n---\n\n**Word count:** 158\n**Attachment:** vsquared-ventures-exec-summary.pdf\n**Strategy:** Frame explicitly around their GGTs (tech-bio + energy transition). Acknowledge check size gap proactively — position as strategic relationship for seed round. Shows awareness and respects their time.\n**Follow-up trigger:** 7 days if no reply → FU #1\n"};
+
+    function copyEmail(id, btn) {
+      const content = emailContents[id];
+      if (!content) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(content).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.style.background = '#052e16';
+          btn.style.borderColor = '#16a34a';
+          btn.style.color = '#86efac';
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.style.background = '';
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }, 2000);
+        });
+      } else {
+        // Fallback for older browsers / file:// protocol
+        const ta = document.createElement('textarea');
+        ta.value = content;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      }
+    }
+
+    // Filters
+    let activeGrade = 'all';
+    let activeStatus = 'all';
+
+    function applyFilters() {
+      const search = (document.getElementById('search-input').value || '').toLowerCase();
+      let visible = 0;
+      document.querySelectorAll('.investor-row').forEach(row => {
+        const grade  = row.dataset.grade;
+        const status = row.dataset.status;
+        const firm   = (row.dataset.firm || '').toLowerCase();
+
+        const gOk = activeGrade === 'all' || grade === activeGrade;
+        const sOk = activeStatus === 'all' || matchStatus(status, activeStatus);
+        const qOk = !search || firm.includes(search);
+
+        const show = gOk && sOk && qOk;
+        row.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('filter-count').textContent = visible;
+    }
+
+    function matchStatus(status, filter) {
+      if (filter === 'drafted')   return status === 'outreach_drafted';
+      if (filter === 'contacted') return status === 'outreach_sent';
+      if (filter === 'replied')   return status === 'replied';
+      return true;
+    }
+
+    function setGrade(grade, btn) {
+      activeGrade = grade;
+      document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function setStatus(status, btn) {
+      activeStatus = status;
+      document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+  </script>
+</body>
+</html>

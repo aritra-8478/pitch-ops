@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Pale Blue Dot",
+    "website": "https://paleblue.vc",
+    "stage": ["pre-seed", "seed"],
+    "sector": ["cleantech", "climate", "sustainability"],
+    "geography": ["europe", "nordics", "baltics"],
+    "check_size_min": 100000,
+    "check_size_max": 500000,
+    "partners": [
+      { "name": "Hampus Jakobsson", "email": "hampus@paleblue.vc" },
+      { "name": "Joel Larsson", "email": "joel@paleblue.vc" }
+    ],
+    "portfolio": ["Einride", "Aira", "Watty", "Svea Solar", "Ingrid Capacity"]
+  },
+  {
+    "name": "Norrsken VC",
+    "website": "https://norrsken.org",
+    "stage": ["seed", "series-a"],
+    "sector": ["impact", "sustainability", "fintech", "healthtech"],
+    "geography": ["europe", "nordics", "global"],
+    "check_size_min": 500000,
+    "check_size_max": 3000000,
+    "partners": [
+      { "name": "Agate Freimane", "email": "agate@norrsken.org" },
+      { "name": "Rasmus Ripa", "email": "rasmus@norrsken.org" }
+    ],
+    "portfolio": ["Einride", "Matsmart", "Testamento", "Karma", "Worldfavor"]
+  },
+  {
+    "name": "Climate Capital",
+    "website": "https://climatecapital.co",
+    "stage": ["pre-seed", "seed"],
+    "sector": ["cleantech", "climate", "energy"],
+    "geography": ["europe", "uk", "germany"],
+    "check_size_min": 200000,
+    "check_size_max": 1000000,
+    "partners": [
+      { "name": "Sophie Purdom", "email": "sophie@climatecapital.co" }
+    ],
+    "portfolio": ["Solaris", "CarbonCure", "Husk Power", "Omnivore"]
+  },
+  {
+    "name": "Speedinvest",
+    "website": "https://speedinvest.com",
+    "stage": ["pre-seed", "seed"],
+    "sector": ["deeptech", "fintech", "climate", "healthtech", "marketplace"],
+    "geography": ["europe", "dach", "cee"],
+    "check_size_min": 500000,
+    "check_size_max": 2000000,
+    "partners": [
+      { "name": "Oliver Holle", "email": "oliver@speedinvest.com" },
+      { "name": "Christian Kletzl", "email": "christian@speedinvest.com" }
+    ],
+    "portfolio": ["GoStudent", "Wefox", "Bitpanda", "Storebox", "Luko"]
+  },
+  {
+    "name": "Planet A Ventures",
+    "website": "https://planet-a.com",
+    "stage": ["pre-seed", "seed"],
+    "sector": ["cleantech", "climate", "sustainability", "circular-economy"],
+    "geography": ["europe", "dach"],
+    "check_size_min": 150000,
+    "check_size_max": 750000,
+    "partners": [
+      { "name": "Tobias Hann", "email": "tobias@planet-a.com" },
+      { "name": "Fridtjof Detzner", "email": "fridtjof@planet-a.com" }
+    ],
+    "portfolio": ["Tozero", "Traceless", "ReMo", "Cirplus", "Recyda"]
+  },
+  {
+    "name": "Karma Ventures",
+    "website": "https://karma.vc",
+    "stage": ["seed", "series-a"],
+    "sector": ["deeptech", "hardware", "saas", "b2b"],
+    "geography": ["baltics", "estonia", "finland", "nordics"],
+    "check_size_min": 1000000,
+    "check_size_max": 5000000,
+    "partners": [
+      { "name": "Andrei Korobeinik", "email": "andrei@karma.vc" }
+    ],
+    "portfolio": ["Veriff", "Skeleton", "Taxify", "Pipedrive", "TransferWise"]
+  },
+  {
+    "name": "Change Ventures",
+    "website": "https://changeventures.com",
+    "stage": ["pre-seed", "seed"],
+    "sector": ["saas", "marketplace", "deeptech", "climate"],
+    "geography": ["baltics", "cee", "eastern-europe"],
+    "check_size_min": 100000,
+    "check_size_max": 500000,
+    "partners": [
+      { "name": "Yrjö Ojasaar", "email": "yrjo@changeventures.com" },
+      { "name": "Brian Caulfield", "email": "brian@changeventures.com" }
+    ],
+    "portfolio": ["Jobbatical", "Velory", "Katana", "Leanylake", "Salonized"]
+  },
+  {
+    "name": "World Fund",
+    "website": "https://worldfund.vc",
+    "stage": ["pre-seed", "seed", "series-a"],
+    "sector": ["climate", "cleantech", "sustainability", "energy"],
+    "geography": ["europe", "global"],
+    "check_size_min": 500000,
+    "check_size_max": 5000000,
+    "partners": [
+      { "name": "Daria Saharova", "email": "daria@worldfund.vc" },
+      { "name": "Craig Douglas", "email": "craig@worldfund.vc" }
+    ],
+    "portfolio": ["Merantix", "Reverion", "Ineratec", "Silicate", "Hempitecture"]
+  },
+  {
+    "name": "2150",
+    "website": "https://www.2150.vc",
+    "stage": ["seed", "series-a"],
+    "sector": ["climate", "urban-tech", "sustainability", "built-environment"],
+    "geography": ["europe", "global"],
+    "check_size_min": 3000000,
+    "check_size_max": 15000000,
+    "partners": [
+      { "name": "Christian Hernandez", "email": "christian@2150.vc" },
+      { "name": "Matt Lewis", "email": "matt@2150.vc" }
+    ],
+    "portfolio": ["Infogrid", "Sylvera", "Vertical Future", "Missionzero", "Cero"]
+  },
+  {
+    "name": "Contrarian Ventures",
+    "website": "https://cventures.vc",
+    "stage": ["seed", "series-a"],
+    "sector": ["cleantech", "energy", "climate", "hardware"],
+    "geography": ["europe", "baltics", "nordics"],
+    "check_size_min": 1000000,
+    "check_size_max": 4000000,
+    "partners": [
+      { "name": "Tomas Kemeklys", "email": "tomas@cventures.vc" },
+      { "name": "Gintare Surplyte", "email": "gintare@cventures.vc" }
+    ],
+    "portfolio": ["Neocharge", "Digital Grid", "Solivus", "Greentech Capital", "Electra Vehicles"]
+  }
+]

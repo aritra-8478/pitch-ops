@@ -1,0 +1,41 @@
+{
+  "name": "pitch-ops",
+  "version": "0.1.0",
+  "description": "AI fundraising agent for founders — find investors, score fit, draft outreach.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "scout": "node modes/investor-scout.js",
+    "score": "node modes/fit-score.js",
+    "outreach": "node modes/outreach-gen.js",
+    "pipeline": "node modes/pipeline-track.js"
+  },
+  "keywords": [
+    "fundraising",
+    "venture-capital",
+    "startup",
+    "ai-agent",
+    "investor-research",
+    "cleantech",
+    "pitch"
+  ],
+  "author": "Aritra Hom Roy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/pitch-ops"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "axios": "^1.7.2",
+    "cheerio": "^1.0.0",
+    "js-yaml": "^4.1.0",
+    "nodemailer": "^6.9.13",
+    "pdf-parse": "^1.1.1",
+    "playwright": "^1.44.0",
+    "puppeteer": "^22.10.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

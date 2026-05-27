@@ -1,0 +1,236 @@
+{
+  "total_decks": 100,
+  "overall": {
+    "avg_slides": 21.5,
+    "median_slides": 16.0,
+    "avg_words": 1269.7,
+    "avg_words_per_slide": 59.2
+  },
+  "words_per_slide_by_stage": {
+    "pre-seed": {
+      "avg_words_per_slide": 54.8,
+      "median_words_per_slide": 45.7,
+      "avg_total_words": 1102.8,
+      "n": 4
+    },
+    "seed": {
+      "avg_words_per_slide": 50.6,
+      "median_words_per_slide": 48.2,
+      "avg_total_words": 910.5,
+      "n": 45
+    },
+    "series-a": {
+      "avg_words_per_slide": 56.6,
+      "median_words_per_slide": 48.9,
+      "avg_total_words": 1225.7,
+      "n": 31
+    },
+    "series-b": {
+      "avg_words_per_slide": 61.7,
+      "median_words_per_slide": 55.7,
+      "avg_total_words": 2293,
+      "n": 16
+    },
+    "growth": {
+      "avg_words_per_slide": 210.6,
+      "median_words_per_slide": 55.0,
+      "avg_total_words": 2065,
+      "n": 3
+    }
+  },
+  "words_per_slide_by_category": {
+    "saas": {
+      "avg_words_per_slide": 54.6,
+      "avg_total_slides": 16.9,
+      "avg_total_words": 991.8,
+      "n": 33
+    },
+    "fintech": {
+      "avg_words_per_slide": 50.0,
+      "avg_total_slides": 20.4,
+      "avg_total_words": 1127.4,
+      "n": 14
+    },
+    "marketplace": {
+      "avg_words_per_slide": 54.6,
+      "avg_total_slides": 26.5,
+      "avg_total_words": 1472.8,
+      "n": 13
+    },
+    "consumer": {
+      "avg_words_per_slide": 56.1,
+      "avg_total_slides": 21.1,
+      "avg_total_words": 1311.1,
+      "n": 12
+    },
+    "healthcare": {
+      "avg_words_per_slide": 59.2,
+      "avg_total_slides": 21,
+      "avg_total_words": 1234.3,
+      "n": 10
+    },
+    "devtools": {
+      "avg_words_per_slide": 54.9,
+      "avg_total_slides": 46.2,
+      "avg_total_words": 2766.8,
+      "n": 6
+    },
+    "ai": {
+      "avg_words_per_slide": 43.8,
+      "avg_total_slides": 20.6,
+      "avg_total_words": 851.2,
+      "n": 5
+    },
+    "deeptech": {
+      "avg_words_per_slide": 68.5,
+      "avg_total_slides": 14,
+      "avg_total_words": 803.3,
+      "n": 3
+    },
+    "media": {
+      "avg_words_per_slide": 53.7,
+      "avg_total_slides": 23.3,
+      "avg_total_words": 1258.7,
+      "n": 3
+    }
+  },
+  "traction_signal_pct_by_category": {
+    "saas": {
+      "revenue": 9.1,
+      "users": 9.1,
+      "growth": 30.3,
+      "retention": 3.0,
+      "partnerships": 27.3,
+      "press": 51.5
+    },
+    "fintech": {
+      "revenue": 7.1,
+      "users": 7.1,
+      "growth": 7.1,
+      "retention": 0.0,
+      "partnerships": 7.1,
+      "press": 50.0
+    },
+    "marketplace": {
+      "revenue": 7.7,
+      "users": 7.7,
+      "growth": 30.8,
+      "retention": 0.0,
+      "partnerships": 0.0,
+      "press": 46.2
+    },
+    "consumer": {
+      "revenue": 8.3,
+      "users": 0.0,
+      "growth": 25.0,
+      "retention": 8.3,
+      "partnerships": 0.0,
+      "press": 25.0
+    },
+    "healthcare": {
+      "revenue": 30.0,
+      "users": 0.0,
+      "growth": 30.0,
+      "retention": 0.0,
+      "partnerships": 30.0,
+      "press": 40.0
+    },
+    "devtools": {
+      "revenue": 16.7,
+      "users": 16.7,
+      "growth": 33.3,
+      "retention": 0.0,
+      "partnerships": 66.7,
+      "press": 50.0
+    },
+    "ai": {
+      "revenue": 0.0,
+      "users": 20.0,
+      "growth": 40.0,
+      "retention": 0.0,
+      "partnerships": 40.0,
+      "press": 40.0
+    },
+    "deeptech": {
+      "revenue": 0.0,
+      "users": 0.0,
+      "growth": 0.0,
+      "retention": 0.0,
+      "partnerships": 0.0,
+      "press": 66.7
+    },
+    "media": {
+      "revenue": 0.0,
+      "users": 0.0,
+      "growth": 0.0,
+      "retention": 0.0,
+      "partnerships": 0.0,
+      "press": 100.0
+    }
+  },
+  "founder_signal_pct_by_category": {
+    "saas": {
+      "prior_startup": 6.1,
+      "big_tech": 9.1,
+      "domain_expert": 12.1,
+      "operator": 3.0,
+      "investor_background": 18.2
+    },
+    "fintech": {
+      "prior_startup": 14.3,
+      "big_tech": 7.1,
+      "domain_expert": 7.1,
+      "operator": 7.1,
+      "investor_background": 21.4
+    },
+    "marketplace": {
+      "prior_startup": 23.1,
+      "big_tech": 15.4,
+      "domain_expert": 0.0,
+      "operator": 30.8,
+      "investor_background": 7.7
+    },
+    "consumer": {
+      "prior_startup": 8.3,
+      "big_tech": 8.3,
+      "domain_expert": 8.3,
+      "operator": 0.0,
+      "investor_background": 8.3
+    },
+    "healthcare": {
+      "prior_startup": 0.0,
+      "big_tech": 0.0,
+      "domain_expert": 10.0,
+      "operator": 10.0,
+      "investor_background": 20.0
+    },
+    "devtools": {
+      "prior_startup": 0.0,
+      "big_tech": 33.3,
+      "domain_expert": 33.3,
+      "operator": 33.3,
+      "investor_background": 0.0
+    },
+    "ai": {
+      "prior_startup": 0.0,
+      "big_tech": 0.0,
+      "domain_expert": 20.0,
+      "operator": 0.0,
+      "investor_background": 0.0
+    },
+    "deeptech": {
+      "prior_startup": 0.0,
+      "big_tech": 33.3,
+      "domain_expert": 33.3,
+      "operator": 33.3,
+      "investor_background": 0.0
+    },
+    "media": {
+      "prior_startup": 0.0,
+      "big_tech": 0.0,
+      "domain_expert": 33.3,
+      "operator": 0.0,
+      "investor_background": 66.7
+    }
+  }
+}

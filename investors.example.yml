@@ -1,0 +1,148 @@
+# investors.example.yml — Starter Investor List (Multi-Sector)
+# Copy to investors.yml and customize for your sector/stage/geography.
+#   cp investors.example.yml investors.yml
+#
+# Each investor should have: id, firm, website, stage, sector, geography,
+# check_size, portfolio, thesis, notes, status, fit_score
+
+investors:
+
+  # --- CLIMATE / CLEANTECH ---
+
+  - id: pale-blue-dot
+    firm: Pale Blue Dot
+    website: https://paleblue.vc
+    stage: [pre-seed, seed]
+    sector: [climate, cleantech, sustainability, deep-tech]
+    geography: [Europe, Global]
+    check_size: "€100K–€2M"
+    portfolio: [Agreena, Klimato, Phytoponics]
+    thesis: "Companies that directly reduce carbon or increase climate resilience"
+    notes: "Top European climate pre-seed fund."
+    status: not_contacted
+    fit_score: null
+
+  - id: world-fund
+    firm: World Fund
+    website: https://world.fund
+    stage: [seed, series-a]
+    sector: [climate, energy, food, mobility]
+    geography: [Europe]
+    check_size: "€1M–€10M"
+    portfolio: [Reverion, Tozero, Prewave]
+    thesis: "Companies with gigaton carbon reduction potential"
+    notes: "Berlin-based. €350M fund. More seed/A than pre-seed."
+    status: not_contacted
+    fit_score: null
+
+  # --- FINTECH ---
+
+  - id: index-ventures
+    firm: Index Ventures
+    website: https://indexventures.com
+    stage: [seed, series-a, series-b]
+    sector: [fintech, saas, marketplace, consumer]
+    geography: [Europe, US, Global]
+    check_size: "$1M–$20M"
+    portfolio: [Revolut, Plaid, Adyen, Deliveroo]
+    thesis: "Backing ambitious entrepreneurs reshaping industries with technology"
+    notes: "London/SF. Tier 1 fund. Very competitive."
+    status: not_contacted
+    fit_score: null
+
+  - id: speedinvest
+    firm: Speedinvest
+    website: https://speedinvest.com
+    stage: [pre-seed, seed]
+    sector: [fintech, deep-tech, health, climate, marketplace]
+    geography: [Europe]
+    check_size: "€200K–€2M"
+    portfolio: [GoStudent, Bitpanda, Tier Mobility]
+    thesis: "Europe's most active early-stage investor — sector-specialist teams"
+    notes: "Vienna-based. Strong fintech team. €500M AUM."
+    status: not_contacted
+    fit_score: null
+
+  # --- HEALTH / BIOTECH ---
+
+  - id: khosla-ventures
+    firm: Khosla Ventures
+    website: https://khosla.com
+    stage: [seed, series-a, series-b]
+    sector: [health, biotech, AI, climate, food]
+    geography: [US, Global]
+    check_size: "$500K–$50M"
+    portfolio: [Impossible Foods, OpenAI, CommonSpirit Health]
+    thesis: "Technology that solves important problems in big markets"
+    notes: "US-based. Very broad thesis. High bar."
+    status: not_contacted
+    fit_score: null
+
+  - id: alix-ventures
+    firm: Alix Ventures
+    website: https://alix.vc
+    stage: [pre-seed, seed]
+    sector: [health, biotech, digital-health, therapeutics]
+    geography: [US, Global]
+    check_size: "$250K–$2M"
+    portfolio: []
+    thesis: "Seed-stage health and biotech companies with breakthrough potential"
+    notes: "Small fund, highly focused on health/bio."
+    status: not_contacted
+    fit_score: null
+
+  # --- AI / DEEP TECH ---
+
+  - id: air-street-capital
+    firm: Air Street Capital
+    website: https://airstreet.com
+    stage: [pre-seed, seed]
+    sector: [AI, machine-learning, deep-tech, bio]
+    geography: [Europe, US, Global]
+    check_size: "£100K–£1M"
+    portfolio: [LabGenius, Stability AI, Faculty]
+    thesis: "AI-first companies using machine learning to solve real-world problems"
+    notes: "London-based. Nathan Benaich's fund. Strong AI thesis."
+    status: not_contacted
+    fit_score: null
+
+  - id: cherry-ventures
+    firm: Cherry Ventures
+    website: https://cherry.vc
+    stage: [pre-seed, seed]
+    sector: [deep-tech, saas, fintech, health, climate]
+    geography: [Europe]
+    check_size: "€250K–€3M"
+    portfolio: [Flixbus, Auto1, Forto]
+    thesis: "Backing exceptional European founders at the earliest stage"
+    notes: "Berlin-based. Strong pre-seed focus. Broad thesis."
+    status: not_contacted
+    fit_score: null
+
+  # --- B2B SAAS ---
+
+  - id: point-nine
+    firm: Point Nine Capital
+    website: https://pointnine.com
+    stage: [pre-seed, seed]
+    sector: [b2b-saas, marketplace, fintech]
+    geography: [Europe, US]
+    check_size: "€200K–€2M"
+    portfolio: [Zendesk, Algolia, Contentful, Loom]
+    thesis: "B2B SaaS and marketplaces — the boring stuff that runs the world"
+    notes: "Berlin-based. SaaS metrics obsessed. Great for B2B."
+    status: not_contacted
+    fit_score: null
+
+  - id: balderton-capital
+    firm: Balderton Capital
+    website: https://balderton.com
+    stage: [seed, series-a]
+    sector: [enterprise, consumer, fintech, health, climate]
+    geography: [Europe]
+    check_size: "€1M–€10M"
+    portfolio: [Revolut, GoCardless, Citymapper]
+    thesis: "Backing Europe's best technology founders"
+    notes: "London. One of Europe's largest early-stage funds."
+    status: not_contacted
+    fit_score: null

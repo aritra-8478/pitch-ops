@@ -1,0 +1,62 @@
+# pitch-ops .gitignore
+# Protects personal fundraising data from being committed
+
+# --- PERSONAL DATA (never commit) ---
+pitch.md
+config/profile.yml
+investors.yml
+cache/
+data/imports/
+config/pitch-score.json
+pipeline/outcomes.json
+
+# --- GENERATED OUTPUTS (personal) ---
+outreach/
+reports/
+pipeline/
+
+# --- DEPENDENCIES ---
+node_modules/
+package-lock.json
+
+# --- SYSTEM ---
+.DS_Store
+*.log
+.env
+.env.*
+
+# --- EDITOR ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- PITCH DECK LIBRARY (raw/processed/cache contain proprietary deck content) ---
+data/pitch-deck-library/raw/
+data/pitch-deck-library/processed/
+data/pitch-deck-library/cache/
+
+# --- KEEP EXAMPLE FILES (override ignores above) ---
+!pitch.example.md
+!config/profile.example.yml
+!investors.example.yml
+!outreach/.gitkeep
+!reports/.gitkeep
+!pipeline/.gitkeep
+!data/investor-database.example.json
+!data/imports/.gitkeep
+!data/pitch-deck-library/patterns/
+!data/pitch-deck-library/templates/
+!data/pitch-deck-library/benchmarks/
+
+# --- PRIVATE CONTACT DATA (never commit) ---
+data/investor-phones-private.json
+
+# --- PERSONAL BACKUPS (contain real emails, drafts, profile data) ---
+backup-pranapure/
+backup*/
+
+# --- BUNDLED INVESTOR DATABASE (tracked — phone numbers stripped) ---
+!data/investor-database.tsv
+!data/investor-database.json
